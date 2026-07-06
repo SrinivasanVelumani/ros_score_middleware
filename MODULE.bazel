@@ -1,0 +1,53 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+module(
+    name = "middleware_image_ipc",
+    version = "0.1.0",
+)
+
+# C/C++ rules
+bazel_dep(name = "rules_cc", version = "0.2.14")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "score_bazel_platforms", version = "0.0.3")
+
+# score base libraries (logging, futurecpp, concurrency, ...)
+bazel_dep(name = "score_baselibs", version = "0.2.2")
+
+# score IPC / com middleware
+bazel_dep(name = "score_communication", version = "0.1.2")
+
+# score logging (DLT-compatible structured logging)
+bazel_dep(name = "score_logging", version = "0.0.3")
+git_override(
+    module_name = "score_logging",
+    commit = "9ed6a88cab10a81bf6b0813712cbd7b9fc7e44c5",
+    remote = "https://github.com/eclipse-score/logging.git",
+)
+
+# Add boost dependency
+bazel_dep(name = "rules_boost", repo_name = "com_github_nelhage_rules_boost")
+archive_override(
+    module_name = "rules_boost",
+    strip_prefix = "rules_boost-master",
+    urls = ["https://github.com/nelhage/rules_boost/archive/refs/heads/master.tar.gz"],
+)
+
+bazel_dep(name = "boost.program_options", version = "1.87.0")
+
+# TRLC dependency for requirements traceability
+bazel_dep(name = "trlc", version = "0.0.0")
+git_override(
+    module_name = "trlc",
+    commit = "ede35c4411d41abe42b8f19e78f8989ff79ad3d8",
+    remote = "https://github.com/bmw-software-engineering/trlc.git",
+)

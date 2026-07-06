@@ -1,0 +1,29 @@
+# Bazel build output symlinks (created in workspace root by bazel)
+bazel-*
+
+# Copied-out binaries
+image_publisher
+image_subscriber
+
+# Bazel lock file (auto-generated, can be regenerated)
+MODULE.bazel.lock
+
+# VS Code local settings
+.vscode/
+
+# Editor temporaries
+*.swp
+*.swo
+*~
+
+# ROS2 build artifacts
+build/
+install/
+log/
+
+# Colcon
+.colcon/
+
+# ROS2 generated files
+*.pyc
+__pycache__/

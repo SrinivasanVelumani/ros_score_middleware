@@ -1,0 +1,8 @@
+{
+  "appId": "IMGD",
+  "appDesc": "image_ipc_demo",
+  "logLevel": "kDebug",
+  "logLevelThresholdConsole": "kDebug",
+  "logMode": "kRemote|kConsole",
+  "dynamicDatarouterIdentifiers": true
+}

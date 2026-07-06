@@ -1,0 +1,8 @@
+
+# Rebuild first
+bazel build //src:image_publisher //src:image_subscriber
+
+# Run with logging config in the environment
+SCORE_LOG_CONFIG=src/etc/logging.json bazel run //src:image_publisher
+
+SCORE_LOG_CONFIG=src/etc/logging.json bazel run //src:image_subscriber
